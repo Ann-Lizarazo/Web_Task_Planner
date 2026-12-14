@@ -93,8 +93,8 @@ function cabecera() {
       'id="abrir-menu" aria-expanded="false" aria-controls="menu"'
     )}
     <a href="#/inicio" class="marca">
-      <img src="./assets/iconos/zorro.svg" alt="" />
-      PLANIFICA
+      <img src="./assets/iconos/dragon-aethris.png" alt="" />
+      AETHRIS
     </a>
     <div class="cuenta">
       <button
@@ -191,7 +191,7 @@ function conectarAjustes() {
 // Cada vista crea su HTML antes de conectar sus controles.
 function dibujar() {
   const [titulo, , render] = vistas[ruta];
-  document.title = titulo + ' · PLANIFICA';
+  document.title = titulo + ' · AETHRIS';
   cabecera();
   seleccionar('#contenido').innerHTML = render(
     datos,
@@ -314,7 +314,7 @@ async function importar(evento) {
       true
     );
   } catch {
-    avisar('El archivo no es una copia válida de PLANIFICA.');
+    avisar('El archivo no es una copia válida de AETHRIS.');
   }
 }
 

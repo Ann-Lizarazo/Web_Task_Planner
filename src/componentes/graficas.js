@@ -10,7 +10,7 @@ export function cifras(tareas) {
     [
       ['todas', 'clipboard-list', 'Tareas totales'],
       ['hecha', 'circle-check', 'Completadas'],
-      ['activa', 'circle-dashed', 'Abiertas'],
+      ['activa', 'circle-play', 'Abiertas'],
       ['vencida', 'triangle-alert', totales.vencida === 1 ? 'Vencida' : 'Vencidas'],
     ]
       .map(

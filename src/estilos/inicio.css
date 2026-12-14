@@ -276,6 +276,10 @@
   white-space: nowrap;
 }
 
+.cifra.todas {
+  gap: 1.5vw;
+}
+
 .cifra b {
   font: 700 clamp(2.5rem, 3.64vw, 5.3rem) / 0.99 var(--serif);
   display: block;

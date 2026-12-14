@@ -1,4 +1,4 @@
-# PLANIFICA
+# AETHRIS
 
 Agenda personal en español con ocho vistas, dos temas y dos variantes de color y almacenamiento local. El proyecto usa HTML5, CSS3, Bootstrap 5.3.3 desde jsDelivr y JavaScript con módulos ES. No requiere instalar dependencias ni compilar el código.
 

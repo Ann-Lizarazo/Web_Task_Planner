@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📝 Planificador de Tareas
+# 🐉 AETHRIS — Planificador de Tareas
 
 **Agenda personal en español con ocho vistas, dos temas, dos variantes de color y tareas sincronizadas con su API.**
 

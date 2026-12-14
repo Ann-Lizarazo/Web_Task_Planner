@@ -13,19 +13,17 @@ import { pad } from './modelo.js';
 const pistas = [
   {
     id: 'enfoque',
-    titulo: 'Enfoque profundo',
-    estilo: 'Piano japonés',
-    url: './assets/audio/enfoque.mp3',
+    titulo: 'River Flows in You',
+    estilo: 'Yiruma · Piano',
+    url: './assets/audio/river-flows-in-you.mp3',
     portada: './assets/audio/enfoque.webp',
-    tiempo: 236,
   },
   {
     id: 'nieve',
-    titulo: 'Niebla de invierno',
-    estilo: 'Piano y campanas',
-    url: './assets/audio/nieve.mp3',
+    titulo: 'Kiss the Rain',
+    estilo: 'Yiruma · Piano',
+    url: './assets/audio/kiss-the-rain.mp3',
     portada: './assets/audio/piano.webp',
-    tiempo: 142,
   },
 ];
 let indiceActual = 0;
