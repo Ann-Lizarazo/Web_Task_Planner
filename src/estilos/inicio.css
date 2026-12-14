@@ -45,7 +45,9 @@
   pointer-events: none;
 }
 
-[data-tema="bushido"] .bienvenida::before {
+[data-tema="bushido"] .bienvenida::before,
+[data-tema="ryu"] .bienvenida::before,
+[data-tema="pagoda"] .bienvenida::before {
   background-position: 50% 164%;
 }
 
