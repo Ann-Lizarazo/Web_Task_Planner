@@ -23,6 +23,7 @@ import { completar, fechaLocal, estado } from '../servicios/modelo.js';
 import { leer, guardar, validar, soloSesion } from '../servicios/almacenamiento.js';
 import { aplicarTema, cargarTemas, temas } from '../servicios/temas.js';
 import { prepararAudio, conectarAudio, accionAudio } from '../servicios/audio.js';
+import { crearSincronizadorTareas } from '../servicios/api.js';
 
 const vistas = {
   inicio: ['Inicio', 'house', inicio],
@@ -44,6 +45,11 @@ import {
 } from '../../js/index.js';
 
 const datos = leer();
+const sincronizador = crearSincronizadorTareas({
+  alError: () => avisar('No se pudo conectar con la API. Tus tareas siguen guardadas en este navegador.'),
+});
+taskManager.sincronizarApi = () => sincronizador.programar();
+taskManager.eliminarApi = (tarea) => sincronizador.eliminar(tarea);
 conectarTareasGuardadas(datos, persistir, dibujar);
 cargarTareasGuardadas(datos);
 let ruta = 'inicio';
@@ -468,6 +474,15 @@ if (!temas.some((tema) => tema.id === datos.tema)) {
 aplicarTema(datos.tema);
 prepararAudio(datos, persistir);
 navegar(true);
+void sincronizador.iniciar(datos, taskManager, persistir, () => {
+  if (seleccionar('#modal').open) {
+    return;
+  }
+  if (document.activeElement?.matches('input, textarea, select')) {
+    return;
+  }
+  dibujar();
+});
 if (soloSesion()) {
   avisar('No se pudo acceder a tus datos. Los cambios solo durarán esta sesión.');
 }
@@ -511,3 +526,4 @@ document.addEventListener('visibilitychange', () => {
     comprobarHora();
   }
 });
+

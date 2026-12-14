@@ -37,6 +37,10 @@ export class TaskManager {
   }
 
   deleteTask(taskId) {
+    const eliminada = this.getTaskById(taskId);
+    if (eliminada) {
+      this.eliminarApi?.(eliminada);
+    }
     const newTasks = [];
 
     for (const task of this.tasks) {
@@ -66,6 +70,7 @@ export class TaskManager {
       guardado = guardado && guardadoCompleto;
     }
 
+    this.sincronizarApi?.(this.tasks);
     return guardado;
   }
 
@@ -127,3 +132,4 @@ export class TaskManager {
     return html;
   }
 }
+

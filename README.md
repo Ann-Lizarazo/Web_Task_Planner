@@ -2,7 +2,7 @@
 
 # 📝 Planificador de Tareas
 
-**Agenda personal en español con ocho vistas, dos temas, dos variantes de color y almacenamiento local.**
+**Agenda personal en español con ocho vistas, dos temas, dos variantes de color y tareas sincronizadas con su API.**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
@@ -45,7 +45,7 @@
 
 ## 📖 Descripción
 
-**Agenda Personal** es una aplicación web en español con ocho vistas: Inicio, Tareas, Calendario, Objetivos, Notas, Métricas, Música y Configuración. Permite agregar, consultar, actualizar, filtrar y eliminar tareas, además de organizar objetivos y notas, revisar el calendario y consultar estadísticas. Incluye los temas Obsidiana y Bushido, y las variantes de color Zafiro y Diamante. La información se guarda en el almacenamiento local del navegador.
+**Agenda Personal** es una aplicación web en español con ocho vistas: Inicio, Tareas, Calendario, Objetivos, Notas, Métricas, Música y Configuración. Permite agregar, consultar, actualizar, filtrar y eliminar tareas, además de organizar objetivos y notas, revisar el calendario y consultar estadísticas. Incluye los temas Obsidiana y Bushido, y las variantes de color Zafiro y Diamante. Las tareas se sincronizan con la API de Spring Boot y PostgreSQL. Las preferencias, notas, objetivos, música y métricas permanecen en el almacenamiento local del navegador.
 
 Este repositorio contiene el frontend. El backend del proyecto se mantiene por separado.
 
@@ -75,7 +75,8 @@ Este repositorio contiene el frontend. El backend del proyecto se mantiene por s
 | CSS3 | Estilos y diseño responsive |
 | Bootstrap 5.3.3 desde jsDelivr | Componentes y utilidades de interfaz |
 | JavaScript con módulos ES | Lógica de las vistas y comportamiento de la agenda |
-| Almacenamiento local del navegador | Guardar los datos en el dispositivo |
+| API REST con Spring Boot y PostgreSQL | Crear, consultar, actualizar y eliminar tareas |
+| Almacenamiento local del navegador | Guardar preferencias, notas, objetivos, música y métricas en el dispositivo |
 | Figma | Wireframe de baja fidelidad |
 | Trello | Gestión del sprint (tablero Kanban) |
 | Git / GitHub | Control de versiones y repositorio remoto |
@@ -166,6 +167,14 @@ El proyecto usa HTML5, CSS3, Bootstrap 5.3.3 desde jsDelivr y JavaScript con mó
 3. Como alternativa, ejecuta `python -m http.server 5500` desde la carpeta que contiene `index.html` y visita `http://localhost:5500/`.
 4. Usa un servidor HTTP para cargar los módulos, las imágenes y el catálogo de temas. Abrir `index.html` con doble clic puede bloquear estos recursos.
 
+
+### Despliegue gratuito en Render
+
+- El backend se publica como Web Service con el `Dockerfile` de Java 17 y el plan gratuito.
+- El frontend se publica como Static Site. El comando `node scripts/render-build.js` crea `dist` e inserta la URL pública del backend definida en `TASK_PLANNER_API_URL`.
+- Configura `DB_URL`, `DB_USER` y `DB_PASSWORD` en Render para conectar la base PostgreSQL existente en Supabase. No guardes esos valores en GitHub.
+- Configura `CORS_ALLOWED_ORIGINS` con el origen del Static Site, sin una ruta al final.
+- Cada navegador crea un identificador aleatorio de espacio de trabajo para que sus tareas queden separadas. El resto de datos se mantiene localmente.
 ## 🌿 Flujo de trabajo con Git
 
 - Rama principal: `main`.
@@ -202,5 +211,7 @@ git push origin main
 ## 👤 Autor
 
 **Ana Cristina Lizarazo Páez**
+
+
 
 
