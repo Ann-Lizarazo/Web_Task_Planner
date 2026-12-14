@@ -72,6 +72,11 @@ body::before {
     background-color: #faf9f7;
   }
 
+  :root[data-tema="ryu"],
+  :root[data-tema="pagoda"] {
+    background-color: #faf9f7;
+  }
+
   :root[data-variante="diamante"] {
     background-color: #efefef;
   }
@@ -301,7 +306,9 @@ dialog {
     0 3px 10px #0003;
 }
 
-[data-tema="bushido"] #menu a[aria-current] {
+[data-tema="bushido"] #menu a[aria-current],
+[data-tema="ryu"] #menu a[aria-current],
+[data-tema="pagoda"] #menu a[aria-current] {
   background: #17171c;
   color: white;
   box-shadow: none;

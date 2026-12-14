@@ -1,7 +1,9 @@
 {
   "predeterminado": "obsidiana",
   "temas": [
-    { "id": "obsidiana", "nombre": "Obsidiana", "imagenes": {"fondo":"panorama.png","bienvenida":"bienvenida.webp"} },
-    { "id": "bushido", "nombre": "Bushidō", "imagenes": {"fondo":"panorama.png","bienvenida":"bienvenida.webp"} }
+    { "id": "obsidiana", "nombre": "Obsidiana", "imagenes": { "fondo": "panorama.png", "bienvenida": "bienvenida.webp" } },
+    { "id": "bushido", "nombre": "Bushidō", "imagenes": { "fondo": "panorama.png", "bienvenida": "bienvenida.webp" } },
+    { "id": "ryu", "nombre": "Ryū", "imagenes": { "fondo": "panorama.png", "bienvenida": "panorama.png" } },
+    { "id": "pagoda", "nombre": "Pagoda", "imagenes": { "fondo": "panorama.png", "bienvenida": "panorama.png" } }
   ]
 }
