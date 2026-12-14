@@ -1,0 +1,708 @@
+:root {
+  --h1: clamp(208px, 16.08vw, 358px);
+  --h2: clamp(114px, 9.45vw, 212px);
+  --h3: clamp(218px, 15.95vw, 355px);
+  --filas: clamp(14px, 1.35vw, 29px);
+  --panel-alto: calc(var(--h1) + var(--h2) + var(--h3) + var(--filas) * 2);
+}
+
+.inicio,
+.portada,
+.cifras,
+.graficas {
+  display: grid;
+  gap: var(--espacio);
+  min-width: 0;
+}
+
+.inicio {
+  gap: var(--filas);
+}
+
+.portada {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  min-height: var(--h1);
+}
+
+/* Saludo, reloj y frase */
+.bienvenida {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1vw 1.1vw 0;
+  gap: 0.62vw;
+}
+
+.bienvenida::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--img-bienvenida) bottom center / 100% auto no-repeat;
+  pointer-events: none;
+}
+
+[data-tema="bushido"] .bienvenida::before {
+  background-position: 50% 164%;
+}
+
+.saludo {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+}
+
+.saludo h1 {
+  position: relative;
+  font-size: clamp(2rem, 3.19vw, 4.8rem);
+  padding-bottom: 0.48em;
+  white-space: nowrap;
+}
+
+.saludo h1.largo {
+  font-size: clamp(1.4rem, 2.15vw, 3.1rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.saludo h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0.025em;
+  left: 6%;
+  height: 0.15em;
+  width: 60%;
+  border-radius: 70% 60% 48% 68%;
+  background: linear-gradient(90deg, #f10030, #c70020 60%, transparent);
+  clip-path: polygon(0% 0%, 60% 0%, 100% 47%, 60% 89%, 0 100%);
+}
+
+.reloj {
+  border-left: 1px solid var(--luz);
+  padding-left: 0.62vw;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5vw;
+}
+
+.reloj > div {
+  font: 700 clamp(3rem, 4.77vw, 7rem) / 0.94 var(--serif);
+  letter-spacing: -0.052em;
+}
+
+.reloj span {
+  font-size: 0.45em;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.reloj time {
+  font-size: clamp(0.875rem, 1.15vw, 1.65rem);
+  letter-spacing: -0.045em;
+  white-space: normal;
+}
+
+.bienvenida p {
+  font: italic 400 clamp(1.13rem, 1.76vw, 2.5rem) / 1.2 var(--serif);
+  text-shadow: 0 1px 6px var(--fondo);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Reproductor */
+.musica {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7vw;
+  background: var(--rojo);
+  padding: 1.35vw 1.5vw 1.05vw;
+}
+
+.pista {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 1.6vw;
+  align-items: center;
+}
+
+.caratula {
+  width: 100%;
+  max-height: 10vw;
+  aspect-ratio: 1.08;
+  object-fit: cover;
+  border-radius: clamp(11px, 1vw, 20px);
+  box-shadow: 0 4px 14px #0003;
+  border: 1px solid #fff3;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.titulo-musica,
+.tiempos,
+.controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titulo-musica a {
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  font-size: clamp(1.22rem, 1.79vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+
+.titulo-musica button,
+.controles button {
+  width: clamp(36px, 3vw, 64px);
+  height: clamp(36px, 3vw, 64px);
+  font-size: clamp(1.12rem, 1.37vw, 1.8rem);
+  flex: none;
+}
+
+.titulo-musica button {
+  align-self: start;
+}
+
+.musica button[aria-pressed="true"] {
+  color: var(--alerta);
+}
+
+.titulo-musica [aria-pressed="true"] svg,
+.controles button:is(.play, [data-accion="anterior"], [data-accion="siguiente"]) svg {
+  fill: currentColor;
+}
+
+#estilo-pista {
+  font-size: clamp(0.95rem, 1.37vw, 2rem);
+  margin: 0 0 0.55vw;
+}
+
+#progreso {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background: transparent;
+  height: 22px;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--texto);
+}
+
+#progreso::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--texto) 0 var(--p),
+    var(--pista) var(--p) 100%
+  );
+  border-radius: 9px;
+  height: 6px;
+}
+
+#progreso::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--texto);
+  height: 15px;
+  width: 15px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+}
+
+#progreso::-moz-range-track {
+  background: linear-gradient(
+    to right,
+    var(--texto) 0 var(--p),
+    var(--pista) var(--p) 100%
+  );
+  border-radius: 9px;
+  height: 6px;
+}
+
+.tiempos {
+  font-size: clamp(0.82rem, 1vw, 1.32rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.controles {
+  padding-inline: 1.4vw;
+}
+
+.controles .play {
+  width: clamp(44px, 3.56vw, 76px);
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--texto);
+  color: var(--fondo);
+  border-radius: 50%;
+}
+
+.controles .play:hover {
+  color: var(--acento);
+  background: #ffe6e9;
+}
+
+.controles .play .icono {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* Resumen de tareas */
+.cifras {
+  grid-template-columns: 1.02fr 1.03fr 1fr 0.96fr;
+  min-height: var(--h2);
+}
+
+.cifra {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1.92vw;
+  padding: 0.8vw 1.7vw;
+  font-size: clamp(1rem, 1.48vw, 2rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cifra b {
+  font: 700 clamp(2.5rem, 3.64vw, 5.3rem) / 0.99 var(--serif);
+  display: block;
+  margin-bottom: 0.15em;
+  letter-spacing: -0.035em;
+}
+
+.cifra .icono {
+  width: clamp(37px, 4vw, 88px);
+  height: auto;
+  aspect-ratio: 1;
+  stroke-width: 1.34;
+}
+
+.cifra.hecha {
+  background: var(--rojo-tenue);
+}
+
+.cifra.vencida {
+  background: var(--rojo-alerta);
+}
+
+.cifra.vencida .icono {
+  filter: drop-shadow(0 0 5px #f7082a);
+}
+
+a.vidrio:hover {
+  border-color: var(--texto);
+  box-shadow:
+    0 5px 24px #0003,
+    inset 0 0 20px #ffffff16;
+}
+
+/* Gráficas del inicio */
+.graficas {
+  grid-template-columns: 1.06fr 1fr 1.08fr;
+  min-height: var(--h3);
+}
+
+.grafica {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 1.1vw;
+  padding: 1.1vw 1.32vw 1.22vw;
+}
+
+.grafica h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.58em;
+  font-weight: 700;
+  font-size: clamp(1.02rem, 1.45vw, 2rem);
+  letter-spacing: -0.033em;
+}
+
+.grafica h2 .icono {
+  width: 1.27em;
+  height: 1.27em;
+}
+
+.lienzo,
+.estado-grafica {
+  position: relative;
+  min-width: 0;
+  min-height: 144px;
+  flex: 1;
+}
+
+.lienzo svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  font: 400 clamp(0.8rem, 1.04vw, 1.5rem) var(--serif);
+  letter-spacing: 0;
+}
+
+.estado-grafica {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1vw;
+}
+
+.aro {
+  background: conic-gradient(
+    var(--aro) 0 var(--a),
+    #dd969f var(--a) var(--b),
+    #ffdee3 var(--b)
+  );
+  width: 46%;
+  max-width: 11vw;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 10px #0002;
+}
+
+.aro.sin-datos {
+  background: var(--pista);
+}
+
+.aro > span {
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: inherit;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: var(--panel-solido);
+  font-size: clamp(0.82rem, 1.07vw, 1.5rem);
+}
+
+.aro b {
+  font: 700 clamp(1.7rem, 2.5vw, 3.5rem) / 1.05 var(--serif);
+}
+
+.leyenda {
+  display: grid;
+  gap: 1.25em;
+  font-size: clamp(0.875rem, 1.02vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.leyenda div {
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+}
+
+.leyenda i {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border-radius: 4px;
+  background: var(--aro);
+}
+
+.leyenda div:nth-child(2) i {
+  background: #dd969f;
+}
+
+.leyenda div:nth-child(3) i {
+  background: #ffdee3;
+}
+
+@media (max-width: 1270px) {
+  .cifra {
+    gap: 1.1vw;
+    padding: 1.1vw 1.4vw;
+  }
+
+  .cifra .icono {
+    width: 3.65vw;
+  }
+
+  .grafica {
+    padding: 16px 12px;
+  }
+
+  .aro {
+    width: 42%;
+  }
+
+  .reloj time {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 1120px) {
+  .grafica h2 {
+    font-size: 1rem;
+  }
+
+  .cifra .icono {
+    width: 34px;
+  }
+
+  .bienvenida {
+    padding-top: 20px;
+  }
+
+  .reloj > div {
+    font-size: clamp(2.5rem, 4.55vw, 3.3rem);
+  }
+
+  .controles {
+    padding: 0 1vw;
+  }
+
+  .pista {
+    gap: 1vw;
+  }
+
+  .musica {
+    padding: 1.4vw;
+  }
+
+  .caratula {
+    max-height: 120px;
+  }
+
+  .leyenda {
+    gap: 10px;
+  }
+
+  .estado-grafica {
+    gap: 8px;
+  }
+
+  .saludo h1 {
+    font-size: 3.13vw;
+  }
+}
+
+@media (max-width: 940px) {
+  .graficas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grafica:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .grafica {
+    min-height: 235px;
+    gap: 18px;
+  }
+
+  .aro {
+    max-width: 145px;
+  }
+
+  .cifras {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 105px;
+  }
+
+  .cifra {
+    padding: 12px 10px;
+    gap: 9px;
+    font-size: 0.91rem;
+  }
+
+  .cifra b {
+    font-size: 2.3rem;
+  }
+
+  .cifra .icono {
+    width: 28px;
+  }
+
+  .reloj time {
+    line-height: 1.2;
+  }
+
+  .bienvenida {
+    gap: 10px;
+  }
+
+  .bienvenida p {
+    font-size: 1.1rem;
+  }
+
+  .titulo-musica a {
+    font-size: 1.05rem;
+  }
+
+  .pista {
+    grid-template-columns: 26% minmax(0, 1fr);
+  }
+
+  .musica {
+    padding: 14px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 740px) {
+  .portada,
+  .graficas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bienvenida {
+    min-height: clamp(185px, 49vw, 245px);
+    padding: 18px 10px 0;
+    gap: 0.84rem;
+  }
+
+  .bienvenida::before {
+    background-size: 100% 92%;
+  }
+
+  .saludo {
+    grid-template-columns: 42% 58%;
+  }
+
+  .saludo h1 {
+    font-size: clamp(1.48rem, 6.3vw, 2.35rem);
+  }
+
+  .saludo h1.largo {
+    font-size: 1.18rem;
+  }
+
+  .reloj {
+    gap: 7px;
+    padding: 0 4px;
+  }
+
+  .reloj > div {
+    font-size: clamp(2rem, 9.3vw, 3.55rem);
+  }
+
+  .reloj time {
+    font-size: 0.875rem;
+  }
+
+  .bienvenida p {
+    font-size: clamp(1rem, 4.4vw, 1.32rem);
+  }
+
+  .musica {
+    padding: 18px 20px 14px;
+    gap: 9px;
+  }
+
+  .pista {
+    grid-template-columns: min(31%, 122px) minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .caratula {
+    aspect-ratio: 1;
+  }
+
+  .titulo-musica a {
+    font-size: clamp(1rem, 4.25vw, 1.4rem);
+  }
+
+  .cifras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cifra {
+    gap: 1em;
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+  }
+
+  .cifra .icono {
+    width: 34px;
+  }
+
+  .grafica {
+    padding: 19px;
+    min-height: 253px;
+  }
+
+  .grafica h2 {
+    font-size: 1.16rem;
+  }
+
+  .estado-grafica {
+    gap: 12px;
+  }
+
+  .aro {
+    max-width: 175px;
+  }
+
+  .leyenda {
+    gap: 1.25em;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .cifra {
+    padding: 14px 10px;
+    gap: 9px;
+    font-size: 0.91rem;
+  }
+
+  .cifra .icono {
+    width: 30px;
+  }
+
+  .pista {
+    gap: 12px;
+  }
+
+  .musica {
+    padding: 14px;
+  }
+
+  .leyenda {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 355px) {
+  .cifra .icono {
+    width: 24px;
+  }
+
+  .cifra {
+    gap: 5px;
+    padding: 9px 6px;
+    font-size: 0.875rem;
+  }
+
+  .pista {
+    grid-template-columns: 24% minmax(0, 1fr);
+  }
+
+  .reloj > div {
+    font-size: 1.9rem;
+  }
+
+  .saludo h1 {
+    font-size: 1.35rem;
+  }
+}

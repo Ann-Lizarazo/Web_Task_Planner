@@ -1,0 +1,50 @@
+/* El gestor de temas asigna data-tema al elemento html.
+   Las imágenes disponibles se asignan aparte, desde el catálogo. */
+:root[data-tema="obsidiana"] {
+  color-scheme: dark;
+  --fondo: #08080a;
+  --fondo-alterno:
+    radial-gradient(ellipse at 21% 4%, #28282f 0%, transparent 43%),
+    radial-gradient(ellipse at 93% 76%, #230c13 0%, transparent 42%),
+    linear-gradient(135deg, #0d0d10, #050507 58%, #141419);
+  --posicion-fondo: right center;
+  --velo: rgb(0 0 0 / 4%);
+  --panel: rgb(29 29 32 / 76%);
+  --panel-solido: #1b1b1e;
+  --panel-hover: rgb(52 52 56 / 88%);
+  --borde: rgb(255 255 255 / 28%);
+  --linea: rgb(255 255 255 / 17%);
+  --texto: #faf9fa;
+  --texto-secundario: #d1ced3;
+  --acento: #bc0028;
+  --acento-hover: #9f0021;
+  --sobre-acento: #ffffff;
+  --alerta: #ff8396;
+  --foco: #ff9bad;
+  --brillo: #fa0a3e;
+  --progreso: #e0dfe3;
+  --pista: rgb(255 255 255 / 15%);
+  --sombra: 0 12px 34px rgb(0 0 0 / 24%);
+  --desenfoque: 18px;
+  --radio-panel: 18px;
+}
+
+:root[data-tema="obsidiana"] {
+  --panel: linear-gradient(128deg, #232326e8, #101011d9 64%, #1a191ac9);
+  --vidrio: linear-gradient(145deg, #242426d9, #101012d9 66%, #1b1c1dcc);
+  --rojo:
+    radial-gradient(ellipse at 90% 75%, #61020591, transparent 80%),
+    linear-gradient(130deg, #381f20d9, #15070bd6 68%, #220b0bd9);
+  --rojo-tenue:
+    radial-gradient(ellipse at 23% 26%, #6207138c, transparent 70%),
+    linear-gradient(128deg, #261e1ee6, #171516dc);
+  --rojo-alerta:
+    radial-gradient(ellipse at 25% 60%, #7d000ab3, transparent 80%),
+    linear-gradient(130deg, #411a21e8, #210a0dd9);
+  --borde: #ffffff49;
+  --luz: #ffffff80;
+  --linea-grafica: #ff808e;
+  --aro: #970926;
+  --barra: #a60528;
+  --contorno-barra: #da123a;
+}

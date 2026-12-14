@@ -1,0 +1,38 @@
+/* El fondo panorámico se registra como imagen del tema en catalogo.json. */
+:root[data-tema="bushido"] {
+  color-scheme: light;
+  --fondo: #e9e9e8;
+  --fondo-alterno: linear-gradient(145deg, #f6f5f3, #d5d7dc 58%, #b5b7bd);
+  --posicion-fondo: right center;
+  --velo: rgb(255 255 255 / 3%);
+  --panel: rgb(252 252 252 / 78%);
+  --panel-solido: #fafaf9;
+  --panel-hover: rgb(255 255 255 / 94%);
+  --borde: rgb(255 255 255 / 90%);
+  --linea: rgb(24 23 29 / 19%);
+  --texto: #15151a;
+  --texto-secundario: #44444e;
+  --acento: #a20b22;
+  --acento-hover: #83081a;
+  --sobre-acento: #ffffff;
+  --alerta: #9b0820;
+  --foco: #84051c;
+  --brillo: #be102d;
+  --progreso: #292933;
+  --pista: rgb(20 20 25 / 14%);
+  --sombra: 0 12px 32px rgb(29 31 40 / 12%);
+  --desenfoque: 16px;
+  --radio-panel: 18px;
+}
+
+:root[data-tema="bushido"] {
+  --vidrio: linear-gradient(140deg, #fffffff5, #edf0f4bc);
+  --rojo: linear-gradient(135deg, #fff9f8f2, #f8d5d3de);
+  --rojo-tenue: linear-gradient(130deg, #f8dddcf5, #ffffffe3);
+  --rojo-alerta: linear-gradient(125deg, #f8cdcded, #f6e6e5f2);
+  --luz: #ffffffef;
+  --linea-grafica: #b6092d;
+  --aro: #910921;
+  --barra: #ba0924;
+  --contorno-barra: #98051b;
+}

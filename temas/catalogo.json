@@ -1,0 +1,7 @@
+{
+  "predeterminado": "obsidiana",
+  "temas": [
+    { "id": "obsidiana", "nombre": "Obsidiana", "imagenes": {"fondo":"panorama.png","bienvenida":"bienvenida.webp"} },
+    { "id": "bushido", "nombre": "Bushidō", "imagenes": {"fondo":"panorama.png","bienvenida":"bienvenida.webp"} }
+  ]
+}

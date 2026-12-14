@@ -1,0 +1,462 @@
+/* Paneles interiores y variantes del tema Obsidiana */
+:root[data-tema][data-variante="zafiro"] body::before,
+button[data-variante="zafiro"] img {
+  filter: hue-rotate(232deg) saturate(1.65);
+}
+
+:root[data-tema][data-variante="diamante"] body::before,
+button[data-variante="diamante"] img {
+  filter: invert(1) grayscale(1) contrast(0.8) brightness(1.04);
+}
+
+:root[data-tema][data-variante="diamante"] {
+  color-scheme: light;
+  --texto: #152137;
+  --texto-secundario: #394962;
+  --panel-solido: #f1f6ff;
+  --borde: #687b975c;
+  --linea: #45547442;
+  --pista: #31466722;
+  --alerta: #133fa0;
+  --panel-hover: #e1eaff;
+  --vidrio: linear-gradient(130deg, #ffffffea, #d6e0f6d9);
+  --rojo: var(--vidrio);
+  --rojo-alerta: var(--vidrio);
+  --rojo-tenue: var(--vidrio);
+  --foco: #2541aa;
+}
+
+:root[data-tema][data-variante="zafiro"] {
+  --panel-solido: #0a1220;
+  --alerta: #a1c6ff;
+  --rojo: linear-gradient(130deg, #152962, #060a1c);
+  --rojo-tenue: var(--rojo);
+  --rojo-alerta: var(--rojo);
+}
+
+.pagina.vidrio,
+.inicio .vidrio {
+  background-color: transparent;
+}
+
+/* Panel principal */
+.pagina.vidrio {
+  background:
+    radial-gradient(
+      ellipse at 58% -14%,
+      color-mix(in srgb, var(--acento) 21%, transparent),
+      transparent 48%
+    ),
+    color-mix(in srgb, var(--panel-solido) var(--opacidad), transparent);
+  gap: clamp(14px, 1.3vw, 24px);
+}
+
+.pagina .bloque,
+.pagina .grafica,
+.inicio .vidrio:not(.musica, .vencida, .hecha) {
+  background:
+    linear-gradient(140deg, #ffffff0d, transparent 45%),
+    color-mix(in srgb, var(--panel-solido) var(--opacidad), transparent);
+  border-color: var(--borde);
+  box-shadow:
+    inset 0 1px 1px #ffffff24,
+    0 5px 14px #0002;
+}
+
+.pagina h1:after {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 100%;
+  background: linear-gradient(90deg, var(--brillo), transparent);
+  box-shadow: -5px 0 10px color-mix(in srgb, var(--acento) 60%, transparent);
+}
+
+.pagina h2 {
+  font: 700 clamp(1.18rem, 1.45vw, 1.7rem) / 1.18 var(--serif);
+}
+
+.pagina button.primario {
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 2px #fff7,
+    0 4px 14px #0003;
+}
+
+.pagina :is(.acciones, input, select, textarea, .dos-columnas > *, .dividido > *) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pagina input[type="range"] {
+  accent-color: var(--acento);
+}
+
+.pagina .cifras {
+  min-height: 0;
+  gap: 10px;
+}
+
+.pagina .cifra {
+  font-size: clamp(0.8rem, 1vw, 1.1rem);
+  padding: 14px 6px;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pagina .cifra.hecha {
+  order: 4;
+  background: var(--vidrio);
+}
+
+.pagina .cifra b {
+  font-size: clamp(1.6rem, 2vw, 2.6rem);
+}
+
+.pagina .cifra svg {
+  width: clamp(22px, 2.5vw, 45px);
+}
+
+.pagina .cifra[aria-current] {
+  box-shadow: inset 0 2px 12px #fff5;
+  border-color: var(--texto);
+}
+
+/* Lista de tareas */
+#filas {
+  gap: 0;
+  padding-block: 8px;
+}
+
+.columnas,
+.proyecto,
+.vence {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  #filas .tarea,
+  .columnas {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1.6fr) minmax(0, 1.1fr) 1fr 0.68fr 1fr 36px 94px;
+    gap: 8px;
+    font-size: clamp(0.83rem, 1vw, 1.05rem);
+  }
+
+  .columnas {
+    padding: 14px 0;
+    font-weight: 700;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .columnas span:first-child {
+    grid-column: 2;
+  }
+
+  #filas .detalle small {
+    display: none;
+  }
+
+  #filas :is(.proyecto, .vence) {
+    display: block;
+  }
+
+  #filas .estado {
+    justify-self: start;
+  }
+
+  .prioridad:before {
+    content: "⚑ ";
+    color: var(--alerta);
+  }
+}
+
+.metas,
+.listas,
+.dividido {
+  display: grid;
+  gap: clamp(12px, 1.2vw, 24px);
+  align-items: start;
+}
+
+.metas {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+}
+
+/* Objetivos y portadas */
+.objetivo {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  gap: 13px;
+}
+
+.objetivo .acciones {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  border-radius: 24px;
+  background: #080813bf;
+  color: white;
+  gap: 0;
+}
+
+.objetivo .check {
+  padding-block: 5px;
+}
+
+.objetivo details {
+  border-top: 1px solid var(--linea);
+}
+
+.paisaje {
+  display: block;
+  background: center/cover;
+  height: clamp(112px, 11vw, 210px);
+  border-radius: 10px;
+}
+
+.objetivo .paisaje {
+  margin: -16px -16px 0;
+  border-radius: 0;
+}
+
+.arte0 {
+  background-image: url("../../assets/audio/enfoque.webp");
+}
+
+.arte1 {
+  background-image: url("../../assets/audio/piano.webp");
+}
+
+.arte2 {
+  background-image: url("../../temas/bushido/imagenes/fondo.webp");
+  background-position: right center;
+}
+
+.arte3 {
+  background-image: url("../../temas/obsidiana/imagenes/fondo.webp");
+  background-position: right center;
+}
+
+progress {
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 10px;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--pista);
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(var(--brillo), var(--acento));
+  border-radius: 20px;
+}
+
+/* Notas y configuración */
+.dividido {
+  grid-template-columns: minmax(180px, 30%) minmax(0, 1fr);
+}
+
+.dividido aside {
+  gap: 6px;
+  padding: 10px;
+}
+
+.dividido aside h2 {
+  padding: 8px;
+}
+
+.dividido aside :is(button, a) {
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  padding: 13px;
+  gap: 5px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.dividido aside [aria-pressed="true"],
+.listas [aria-pressed="true"] {
+  background-color: color-mix(in srgb, var(--acento) 38%, transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--brillo),
+    inset 0 1px 9px #fff2;
+}
+
+.editor .paisaje {
+  height: clamp(86px, 9vw, 180px);
+}
+
+.editor .acciones button {
+  min-width: 30px;
+}
+
+#lectura {
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+
+.editor textarea {
+  width: 100%;
+  line-height: 1.6;
+}
+
+.listas,
+.dividido .temas {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.listas .paisaje {
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: start;
+  overflow: hidden;
+}
+
+.listas strong {
+  width: 100%;
+  padding: 24px 10px 12px;
+  text-align: left;
+  color: white;
+  background: linear-gradient(transparent, #000e);
+}
+
+.listas div > button:not(.paisaje) {
+  font-size: 0.82rem;
+  padding: 4px;
+}
+
+.dividido .temas img {
+  height: clamp(105px, 11vw, 200px);
+  object-position: 100% center;
+}
+
+.dividido .temas span {
+  font-size: 0.88rem;
+  padding: 9px 5px;
+}
+
+.dividido .temas svg {
+  width: 16px;
+}
+
+.dividido .acciones .color {
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 100%;
+  border: 1px solid #fff6;
+  box-shadow: inset 0 2px 4px #fff5;
+}
+
+.color[aria-pressed="true"]:after {
+  content: "✓";
+  color: white;
+}
+
+#perfil {
+  align-items: stretch;
+}
+
+.agenda {
+  gap: 4px;
+}
+
+@media (max-width: 1120px) {
+  .dividido .temas,
+  .listas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dividido {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dividido aside {
+    max-height: 210px;
+    overflow: auto;
+  }
+
+  .pagina .cifras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pagina .cifra {
+    gap: 5px;
+  }
+
+  .pagina .acciones input[type="search"] {
+    width: 100%;
+  }
+
+  .pagina .acciones {
+    flex-wrap: wrap;
+  }
+
+  .pagina .tarea {
+    gap: 5px;
+  }
+
+  .pagina .registro .estado {
+    font-size: 0.75rem;
+  }
+
+  .pagina .filtros > * {
+    max-width: 100%;
+  }
+
+  .pagina .dias {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+:root[data-tema][data-variante="diamante"] {
+  --fondo: #eff4ff;
+  --luz: #40557680;
+  --linea-grafica: #265da4;
+  --progreso: #254775;
+}
+
+:root[data-variante="diamante"] .bienvenida::before {
+  opacity: 0.21;
+}
+
+:root[data-variante="diamante"] .dividido aside [aria-pressed="true"] {
+  background-color: #d5e6ff;
+}
+
+:root[data-variante="diamante"] .perfil b {
+  background: #edf3ff;
+}
+
+:root[data-variante="diamante"] .pagina select {
+  background-color: #eef4ff;
+}
+
+:root[data-variante="diamante"] .pagina .bloque {
+  background-color: #ffffff80;
+}
+
+:root[data-variante="diamante"] .pagina input::placeholder {
+  color: #4b586d;
+}
+
+:root[data-variante="diamante"] .pagina .vencida .estado {
+  color: white;
+}
+
+:root[data-variante="diamante"] .pagina .listas strong {
+  color: white;
+}
+
+:root[data-variante="diamante"] .pagina .color {
+  outline: 1px solid #46526544;
+}

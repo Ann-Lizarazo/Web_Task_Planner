@@ -1,0 +1,267 @@
+/* Punto de entrada de los estilos de PLANIFICA */
+@import "../src/estilos/base.css";
+@import "../src/estilos/inicio.css";
+@import "../src/estilos/vistas.css";
+@import "../src/estilos/paneles.css";
+
+/* Mantener el tema al aplicar Bootstrap Reboot. */
+body {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--foco);
+}
+
+.modo-tareas {
+  display: inline-flex;
+  align-self: center;
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  padding: 3px;
+  background: var(--vidrio);
+}
+
+.modo-tareas .btn {
+  color: var(--texto);
+  border: 0;
+  font-size: 0.88rem;
+  padding: 6px 13px;
+  border-radius: 22px !important;
+}
+
+.modo-tareas .btn[aria-pressed="true"] {
+  color: white;
+  background: var(--acento);
+  box-shadow: inset 0 1px 2px #fff6;
+}
+
+#filas.en-tarjetas {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: none;
+  gap: 14px;
+}
+
+.rejilla-tareas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+
+.tarjeta-tarea.card {
+  color: var(--texto);
+  --bs-card-cap-color: var(--texto);
+  --bs-card-bg: transparent;
+  --bs-card-color: var(--texto);
+  --bs-card-border-color: var(--borde);
+  --bs-card-border-radius: 15px;
+  --bs-card-cap-bg: transparent;
+  background: var(--vidrio);
+  box-shadow:
+    inset 0 1px 2px #ffffff21,
+    0 5px 12px #0002;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--borde);
+  border-radius: 15px;
+}
+
+.tarjeta-tarea.vencida {
+  background: var(--rojo-alerta);
+}
+
+.tarjeta-tarea .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px;
+}
+
+.tarjeta-tarea .badge {
+  background: var(--pista);
+  color: var(--texto);
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  border-radius: 20px;
+}
+
+.tarjeta-tarea.vencida .badge {
+  color: white;
+  background: var(--acento);
+}
+
+.tarjeta-tarea .card-title {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+}
+
+.pagina button.done-button {
+  min-width: 0;
+  min-height: 24px;
+  padding: 0;
+  gap: 7px;
+  font-size: 0.85rem;
+  flex: none;
+}
+
+.tarjeta-tarea .done-button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.marca-estado {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--texto-secundario);
+  border-radius: 6px;
+  background: var(--pista);
+}
+
+.done-button[aria-pressed="true"] .marca-estado {
+  background: var(--acento);
+  color: white;
+  border-color: var(--acento);
+}
+
+.done-button:hover .marca-estado {
+  outline: 2px solid var(--foco);
+}
+
+.registro .texto-estado {
+  display: none;
+}
+
+.tarjeta-tarea .card-title button {
+  font:
+    700 1.06rem/1.4 Inter,
+    sans-serif;
+  min-height: 24px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-tarea.hecha .card-title button[data-accion="editar"] {
+  text-decoration: line-through;
+  color: var(--texto-secundario);
+}
+
+.tarjeta-tarea .card-text {
+  font-size: 0.92rem;
+  color: var(--texto-secundario);
+  white-space: pre-line;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-tarea .card-footer {
+  color: var(--texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-top: 1px solid var(--linea);
+}
+
+.tarjeta-tarea time {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.tarjeta-tarea .card-footer button {
+  min-width: 34px;
+}
+
+.en-tarjetas summary {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .modo-tareas {
+    order: 3;
+    width: 100%;
+  }
+
+  .modo-tareas button {
+    flex: 1;
+  }
+}
+
+#erroresTarea {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--alerta);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--acento) 13%, var(--panel-solido));
+  color: var(--texto);
+}
+
+#erroresTarea ul {
+  margin: 5px 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+}
+
+#modal [aria-invalid="true"] {
+  border-color: var(--alerta);
+  box-shadow: 0 0 0 1px var(--alerta);
+}
+
+/* Acción compartida por las tarjetas y las filas de la agenda. */
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  color: var(--alerta);
+  font-size: 0.84rem;
+  border-radius: 9px;
+  flex: none;
+}
+
+.delete-button .icono {
+  width: 17px;
+  height: 17px;
+}
+
+button.delete-button:hover {
+  background: var(--acento);
+  color: white;
+}
+
+.tarjeta-tarea .card-footer {
+  flex-wrap: wrap;
+}
+
+.calendario .delete-button {
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 740px) {
+  .registro .delete-button {
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px;
+    font-size: 0.75rem;
+  }
+}

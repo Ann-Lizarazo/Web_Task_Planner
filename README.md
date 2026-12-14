@@ -2,7 +2,7 @@
 
 # 📝 Planificador de Tareas
 
-**Aplicación web Full Stack de gestión de tareas, construida sprint a sprint.**
+**Agenda personal en español con ocho vistas, dos temas, dos variantes de color y almacenamiento local.**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
@@ -22,7 +22,7 @@
 |---|---|
 | 📋 Tablero de Trello (sprints y tareas) | **https://trello.com/b/nzfNSjj8/taskplanner** |
 | 🎨 Wireframe en Figma | **https://www.figma.com/design/7mvplyeryBmAuFO9Ai2zYG/Untitled?t=OJoWFxhyyeisMcYG-1** |
-| 💻 Repositorio en GitHub | **https://github.com/Ann-Lizarazo/Task_Planner.git** |
+| 💻 Repositorio en GitHub | **https://github.com/Ann-Lizarazo/Web_Task_Planner.git** |
 
 ---
 
@@ -45,9 +45,9 @@
 
 ## 📖 Descripción
 
-**Planificador de Tareas** es una aplicación web que permite al usuario **registrar, visualizar y gestionar sus tareas** de forma intuitiva. Es el proyecto individual del bootcamp: se desarrolla de manera incremental, siguiendo un flujo de trabajo similar al de un equipo de desarrollo profesional (planificación, sprints, control de versiones y entregas progresivas).
+**Agenda Personal** es una aplicación web en español con ocho vistas: Inicio, Tareas, Calendario, Objetivos, Notas, Métricas, Música y Configuración. Permite agregar, consultar, actualizar, filtrar y eliminar tareas, además de organizar objetivos y notas, revisar el calendario y consultar estadísticas. Incluye los temas Obsidiana y Bushido, y las variantes de color Zafiro y Diamante. La información se guarda en el almacenamiento local del navegador.
 
-Cada sprint agrega nuevas funcionalidades y tecnologías hasta obtener una aplicación **Full Stack completa**: interfaz, servidor, base de datos e integración entre cliente y servidor.
+Este repositorio contiene el frontend. El backend del proyecto se mantiene por separado.
 
 ## 🎯 Objetivos
 
@@ -72,12 +72,13 @@ Cada sprint agrega nuevas funcionalidades y tecnologías hasta obtener una aplic
 | Tecnología | Uso |
 |---|---|
 | HTML5 | Estructura semántica de la página |
-| CSS3 | Estilos personalizados (`css/styles.css`) |
-| Bootstrap 5 (CDN) | Sistema de rejilla, componentes y utilidades |
+| CSS3 | Estilos y diseño responsive |
+| Bootstrap 5.3.3 desde jsDelivr | Componentes y utilidades de interfaz |
+| JavaScript con módulos ES | Lógica de las vistas y comportamiento de la agenda |
+| Almacenamiento local del navegador | Guardar los datos en el dispositivo |
 | Figma | Wireframe de baja fidelidad |
 | Trello | Gestión del sprint (tablero Kanban) |
 | Git / GitHub | Control de versiones y repositorio remoto |
-
 ## 🗂 Planificación
 
 La planificación de los sprints, sus tareas, estados y criterios de finalización se gestionan en el **tablero de Trello** del proyecto (ver [enlaces](#-https://trello.com/b/nzfNSjj8/taskplanner).
@@ -115,16 +116,23 @@ Wireframe de baja fidelidad diseñado en Figma (ver [enlace](#-https://www.figma
 ## 📁 Estructura del proyecto
 
 ```
-Planificador-Tareas/
-│
-├── css/
-│   └── styles.css      # Estilos personalizados
-│
-├── index.html          # Página principal
-└── README.md           # Documentación del proyecto
+Task_Planner/
+├── assets/                 # Iconos, imágenes, fuentes y audio
+├── css/styles.css          # Entrada de los estilos
+├── docs/                   # Documentación
+├── js/                     # Gestor de tareas y compatibilidad
+├── src/
+│   ├── app/                # Inicio y navegación de la aplicación
+│   ├── componentes/        # Componentes de interfaz
+│   ├── datos/              # Datos iniciales y frases
+│   ├── servicios/          # Almacenamiento, música, temas y lógica
+│   ├── vistas/             # Las ocho vistas de la agenda
+│   └── estilos/            # Estilos base, paneles, inicio y vistas
+├── temas/                  # Temas Obsidiana y Bushido
+├── tests/                  # Pruebas del proyecto
+├── index.html              # Página principal
+└── README.md               # Documentación del proyecto
 ```
-
-> En etapas posteriores se añadirán carpetas como `js/` (lógica del cliente) y el proyecto backend de Spring Boot.
 
 ## ✅ Requerimientos
 
@@ -149,18 +157,14 @@ Planificador-Tareas/
 
 ## 🚀 Instalación y uso
 
-**Requisitos:** un navegador moderno y Git (por ahora no requiere servidor).
+El proyecto usa HTML5, CSS3, Bootstrap 5.3.3 desde jsDelivr y JavaScript con módulos ES. No requiere instalar dependencias ni compilar el código. Solo necesitas un navegador moderno y, para cargar correctamente los módulos, un servidor HTTP local.
 
-```bash
-# 1. Clonar el repositorio
-git clone https://github.com/TU-USUARIO/Planificador-Tareas.git
+### Abrir en VS Code
 
-# 2. Entrar a la carpeta
-cd Planificador-Tareas
-
-# 3. Abrir index.html en el navegador
-#    (doble clic, o con la extensión "Live Server" de VS Code)
-```
+1. Descomprime el ZIP y abre la carpeta `Task_Planner`.
+2. En VS Code abre `index.html` con Live Server.
+3. Como alternativa, ejecuta `python -m http.server 5500` desde la carpeta que contiene `index.html` y visita `http://localhost:5500/`.
+4. Usa un servidor HTTP para cargar los módulos, las imágenes y el catálogo de temas. Abrir `index.html` con doble clic puede bloquear estos recursos.
 
 ## 🌿 Flujo de trabajo con Git
 

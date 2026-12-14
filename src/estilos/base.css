@@ -1,0 +1,470 @@
+@font-face {
+  font-family: Inter;
+  src: url(../../assets/fuentes/inter.woff) format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url(../../assets/fuentes/inter-bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Medidas y tipografía */
+:root {
+  --lateral: clamp(60px, 5.1vw, 108px);
+  --margen: 1.74vw;
+  --derecha: calc(15.6vw + min(1.5vw, 24px));
+  --espacio: clamp(12px, 1.13vw, 26px);
+  --alto: clamp(74px, 5.8vw, 128px);
+  --serif: Georgia, "Times New Roman", serif;
+  --fondo: #08080a;
+  --texto: #fdfdfd;
+  font:
+    400 100%/1.45 Inter,
+    Arial,
+    sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+body {
+  min-height: 100svh;
+  isolation: isolate;
+  letter-spacing: -0.022em;
+}
+
+/* Fondo fijo de la aplicación */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--fondo-alterno);
+  background-image: var(--img-fondo, var(--fondo-alterno));
+  background-repeat: no-repeat;
+  background-position: var(--posicion-fondo, right center);
+  background-size: auto 100%;
+}
+
+/* En ventanas panorámicas, fundir el borde izquierdo sin recortar la altura. */
+@media (min-aspect-ratio: 16/9) {
+  :root[data-tema="obsidiana"] {
+    background-color: #000;
+  }
+
+  :root[data-tema="bushido"] {
+    background-color: #faf9f7;
+  }
+
+  :root[data-variante="diamante"] {
+    background-color: #efefef;
+  }
+
+  body::before {
+    mask-image: linear-gradient(to left, black 158vh, transparent 177.77vh);
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button,
+a,
+.archivo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  cursor: pointer;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  min-width: 0;
+  padding: 0;
+}
+
+button {
+  border-radius: 10px;
+  min-height: 38px;
+}
+
+button:not(.vidrio):hover,
+a:not(.vidrio):hover {
+  color: var(--alerta);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.archivo:focus-within {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font: 700 clamp(2rem, 2.8vw, 3.25rem) / 1.12 var(--serif);
+}
+
+h2 {
+  font-size: clamp(1.15rem, 1.56vw, 2.3rem);
+}
+
+small,
+.secundario {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.icono {
+  width: 1.4em;
+  height: 1.4em;
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skip {
+  position: fixed;
+  top: -150px;
+  left: 10px;
+  padding: 1rem;
+  background: var(--panel-solido);
+  z-index: 15;
+}
+
+.skip:focus {
+  top: 10px;
+}
+
+#cabecera,
+.shell {
+  margin-inline: var(--margen) var(--derecha);
+}
+
+#cabecera {
+  height: var(--alto);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5vw;
+}
+
+/* Cabecera y perfil */
+.marca {
+  gap: var(--espacio);
+  font: 700 clamp(1.5rem, 2.16vw, 3.25rem) / 1 var(--serif);
+  letter-spacing: 0.105em;
+}
+
+.marca img {
+  height: clamp(46px, 3.5vw, 78px);
+  width: var(--lateral);
+  object-fit: contain;
+}
+
+.perfil {
+  font-size: clamp(1rem, 1.36vw, 1.8rem);
+  font-weight: 700;
+  gap: 0.78em;
+  letter-spacing: -0.02em;
+}
+
+.perfil b {
+  border-radius: 50%;
+  font: 400 1.08em/1 var(--serif);
+  aspect-ratio: 1;
+  width: 2.42em;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  background: var(--vidrio);
+  box-shadow:
+    inset 2px 4px 10px #ffffff20,
+    inset 0 -4px 9px #ffffff25;
+}
+
+.perfil span {
+  max-width: 26vw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.perfil .icono {
+  width: 1em;
+  stroke-width: 3;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--lateral) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--espacio);
+  padding-bottom: 3rem;
+}
+
+#contenido {
+  min-width: 0;
+  outline: 0;
+}
+
+.vidrio,
+#menu,
+dialog {
+  border: 1px solid var(--borde);
+  border-top-color: var(--luz);
+  border-left-color: var(--luz);
+  border-radius: clamp(14px, 1.2vw, 26px);
+  background: var(--vidrio);
+  box-shadow:
+    var(--sombra),
+    inset 0 1px 16px #ffffff0a;
+  backdrop-filter: blur(var(--desenfoque));
+  -webkit-backdrop-filter: blur(var(--desenfoque));
+  min-width: 0;
+}
+
+/* Menú lateral */
+#menu {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: min(calc(100svh - var(--alto) - 18px), var(--panel-alto, 45vw));
+  min-height: 410px;
+  padding: clamp(13px, 1.94vw, 36px) 0;
+  z-index: 3;
+}
+
+#menu a {
+  font-size: clamp(1.125rem, 1.44vw, 2rem);
+  width: 71%;
+  max-height: 11.8%;
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: clamp(9px, 0.8vw, 18px);
+}
+
+#menu a[aria-current] {
+  background: linear-gradient(145deg, #fff, #ccc);
+  color: #0b0b0c;
+  box-shadow:
+    inset 1px 2px 6px #fff,
+    0 3px 10px #0003;
+}
+
+[data-tema="bushido"] #menu a[aria-current] {
+  background: #17171c;
+  color: white;
+  box-shadow: none;
+}
+
+#menu a:hover {
+  background-color: var(--linea);
+}
+
+#menu span {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  left: calc(100% + 13px);
+  border-radius: 9px;
+  background: var(--panel-solido);
+  color: var(--texto);
+  font-size: 0.9rem;
+  padding: 8px 13px;
+  box-shadow: 0 4px 15px #0005;
+  border: 1px solid var(--borde);
+}
+
+#menu a:is(:hover, :focus-visible) span {
+  visibility: visible;
+  opacity: 1;
+}
+
+#abrir-menu {
+  display: none;
+}
+
+#aviso {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  width: max-content;
+  padding: 13px 24px;
+  border-radius: 14px;
+  background: var(--panel-solido);
+  box-shadow: 0 3px 18px #0006;
+  border: 1px solid var(--luz);
+  z-index: 10;
+}
+
+@media (max-width: 1120px) {
+  :root {
+    --derecha: 11.5vw;
+    --margen: 1.3vw;
+    --lateral: 58px;
+  }
+
+  #menu {
+    height: min(76svh, 590px);
+  }
+}
+
+@media (max-width: 940px) {
+  :root {
+    --derecha: 4vw;
+    --margen: 2vw;
+  }
+}
+
+@media (max-width: 740px) {
+  :root {
+    --margen: 3.8vw;
+    --derecha: 4.6vw;
+    --alto: 70px;
+    --lateral: 36px;
+  }
+
+  #cabecera {
+    gap: 0.6rem;
+    padding-bottom: 0;
+  }
+
+  .marca {
+    gap: 0.35rem;
+    margin-right: auto;
+    font-size: clamp(1rem, 4.7vw, 1.5rem);
+    letter-spacing: 0.07em;
+  }
+
+  .marca img {
+    width: 33px;
+  }
+
+  #abrir-menu {
+    display: flex;
+    width: 36px;
+  }
+
+  .perfil {
+    font-size: 1rem;
+  }
+
+  .perfil span,
+  .perfil .icono {
+    display: none;
+  }
+
+  .shell {
+    display: block;
+  }
+
+  #menu {
+    display: none;
+  }
+
+  #menu.abierto {
+    display: flex;
+    position: fixed;
+    top: var(--alto);
+    left: var(--margen);
+    width: min(275px, 90vw);
+    height: auto;
+    max-height: calc(100dvh - 86px);
+    min-height: 0;
+    overflow: auto;
+    align-items: stretch;
+    padding: 12px;
+    background: var(--panel-solido);
+    box-shadow: 0 6px 50px #0008;
+  }
+
+  #menu a {
+    width: 100%;
+    padding-inline: 14px;
+    justify-content: flex-start;
+    aspect-ratio: auto;
+    min-height: 50px;
+    font-size: 1rem;
+  }
+
+  #menu a span {
+    display: block;
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a,
+  .tema {
+    transition:
+      border-color 0.16s,
+      box-shadow 0.16s;
+  }
+}
+
+/* Mantener la rama y la luna completas al ampliar el zorro. */
+:root[data-tema="obsidiana"] body::before {
+  background-size: auto 116%;
+  background-position: right top;
+}
