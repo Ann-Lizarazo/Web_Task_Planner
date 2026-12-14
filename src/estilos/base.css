@@ -199,7 +199,7 @@ small,
 .marca {
   gap: var(--espacio);
   font: 700 clamp(1.5rem, 2.16vw, 3.25rem) / 1 var(--serif);
-  letter-spacing: 0.105em;
+  letter-spacing: 0.14em;
 }
 
 .marca img {
@@ -386,7 +386,7 @@ dialog {
     gap: 0.35rem;
     margin-right: auto;
     font-size: clamp(1rem, 4.7vw, 1.5rem);
-    letter-spacing: 0.07em;
+    letter-spacing: 0.09em;
   }
 
   .marca img {

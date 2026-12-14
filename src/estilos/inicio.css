@@ -57,6 +57,7 @@
 
 .saludo h1 {
   position: relative;
+  left: -0.35vw;
   font-size: clamp(2rem, 3.19vw, 4.8rem);
   padding-bottom: 0.48em;
   white-space: nowrap;
@@ -583,6 +584,7 @@ a.vidrio:hover {
   }
 
   .saludo h1 {
+    left: -0.1rem;
     font-size: clamp(1.48rem, 6.3vw, 2.35rem);
   }
 

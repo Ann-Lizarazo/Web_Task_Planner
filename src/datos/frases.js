@@ -1,3 +1,3 @@
 export const frases = [
-  'Constancia fría, resultados inevitables',
+  'Vence la entropía: ejecuta hoy',
 ];
