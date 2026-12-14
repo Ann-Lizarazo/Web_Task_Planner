@@ -160,14 +160,6 @@ Task_Planner/
 
 El proyecto usa HTML5, CSS3, Bootstrap 5.3.3 desde jsDelivr y JavaScript con módulos ES. No requiere instalar dependencias ni compilar el código. Solo necesitas un navegador moderno y, para cargar correctamente los módulos, un servidor HTTP local.
 
-### Abrir en VS Code
-
-1. Descomprime el ZIP y abre la carpeta `Task_Planner`.
-2. En VS Code abre `index.html` con Live Server.
-3. Como alternativa, ejecuta `python -m http.server 5500` desde la carpeta que contiene `index.html` y visita `http://localhost:5500/`.
-4. Usa un servidor HTTP para cargar los módulos, las imágenes y el catálogo de temas. Abrir `index.html` con doble clic puede bloquear estos recursos.
-
-
 ### Despliegue gratuito en Render
 
 - El backend se publica como Web Service con el `Dockerfile` de Java 17 y el plan gratuito.
